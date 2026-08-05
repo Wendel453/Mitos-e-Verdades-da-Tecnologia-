@@ -1,0 +1,100 @@
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Corpo da página */
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#0F172A,#1E3A8A,#0EA5E9);
+}
+
+/* Perspectiva para efeito 3D */
+.container{
+    perspective:1000px;
+}
+
+/* Tamanho do flashcard */
+.flashcard{
+    width:350px;
+    height:450px;
+}
+
+/* Cartão */
+.card{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform 0.8s;
+}
+
+/* Vira ao passar o mouse */
+.flashcard:hover .card{
+    transform:rotateY(180deg);
+}
+
+/* Frente e verso */
+.front,
+.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    backface-visibility:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+}
+
+/* Frente */
+.front{
+    background:linear-gradient(160deg,#2563EB,#38BDF8);
+    color:white;
+}
+
+/* Verso */
+.back{
+    background:linear-gradient(160deg,#059669,#34D399);
+    color:white;
+    transform:rotateY(180deg);
+}
+
+/* Imagens */
+.front img,
+.back img{
+    width:120px;
+    height:120px;
+    margin-bottom:20px;
+}
+
+/* Títulos */
+.front h2,
+.back h2{
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+/* Texto */
+.front p,
+.back p{
+    font-size:20px;
+    line-height:1.5;
+}
+
+/* Mensagem inferior */
+.front span{
+    margin-top:25px;
+    font-size:14px;
+    font-style:italic;
+}
